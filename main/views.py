@@ -2,6 +2,7 @@ from typing import Any
 from django.shortcuts import render
 from main.models import *
 from django.views.generic.detail import DetailView
+from django.db.models import Count, Q, Exists, OuterRef, Prefetch
 
 
 class ConferenceDetailView(DetailView):
@@ -34,17 +35,29 @@ def tab_publications(request):
 
 
 def tab_conference(request):
-    conferences = Conference.objects.all()
-    talks = Presentation.objects.filter(type='talk')
-    posters = Presentation.objects.filter(type='poster')
+    talk_prefetch = Prefetch(
+        'presentation_set', 
+        queryset=Presentation.objects.filter(type='talk'),
+        to_attr='talks'
+    )
+    
+    poster_prefetch = Prefetch(
+        'presentation_set', 
+        queryset=Presentation.objects.filter(type='poster'),
+        to_attr='posters'
+    )
+    
+    conferences = Conference.objects.annotate(
+        has_talk = Exists(Presentation.objects.filter(conf=OuterRef('id'), type='talk')),
+        has_poster = Exists(Presentation.objects.filter(conf=OuterRef('id'), type='poster')),
+    ).prefetch_related(talk_prefetch, poster_prefetch)
     
     context = {
-        "conferences": conferences,
-        "talks": talks,
-        "posters": posters,
-    }
+        "conferences": conferences
+    }    
+    
     return render(request, "main/tabs/conference.html", context)
-
+    
 
 def tab_results(request):
     return render(request, "main/tabs/results.html", {})

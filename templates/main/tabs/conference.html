@@ -11,32 +11,35 @@
             <h5><a href="{{ conf.website }} " target="_blank"> {{ conf.website }} </a> </h5>
         </div>
     </div>
-
-    <div class='row g-3'>
-        <h5 style="color: grey;"><b>Устные доклады</b></h5>
-        {% for talk in talks %}
-            {% if talk.conf_id == conf.id %}
-                <div class="my-1" style="padding-left:30px;">
-                    {% if talk.pdf %} 
-                        <a href="{{ talk.pdf.url }}" target="_blank">[pdf]</a>
-                    {% endif %}    
-                    <b>{{ talk.name }}</b><em><u> {{ talk.first_author }},</u> {{ talk.authors }} </em>    
-                </div>
+        <div class='row g-3'>
+            {% if conf.has_talk %}
+                    <h5 style="color: grey;"><b>Устные доклады</b></h5>
+                    {% for talk in conf.talks %}
+                        {% if talk.conf_id == conf.id %}
+                            <div class="my-1" style="padding-left:30px;">
+                                {% if talk.pdf %} 
+                                    <a href="{{ talk.pdf.url }}" target="_blank">[pdf]</a>
+                                {% endif %}    
+                                <b>{{ talk.name }}</b><em><u> {{ talk.first_author }},</u> {{ talk.authors }} </em>    
+                            </div>
+                        {% endif %}
+                    {% endfor %}
             {% endif %}
-        {% endfor %}
-        
-        <h5 style="color: grey;"><b>Постеры</b></h5>
-        {% for poster in posters %}
-            {% if poster.conf_id == conf.id %}
-                <div class="my-1" style="padding-left:30px;"> 
-                    {% if poster.pdf %} 
-                        <a href="{{ poster.pdf.url }}" target="_blank">[pdf]</a>
-                    {% endif %}    
-                    <b>{{ poster.name }}</b><em><u> {{ poster.first_author }},</u> {{ poster.authors }}</em>  
-                </div>
+            
+            {% if conf.has_poster %}
+                <h5 style="color: grey;"><b>Постеры</b></h5>
+                {% for poster in conf.posters %}
+                    {% if poster.conf_id == conf.id %}
+                        <div class="my-1" style="padding-left:30px;"> 
+                            {% if poster.pdf %} 
+                                <a href="{{ poster.pdf.url }}" target="_blank">[pdf]</a>
+                            {% endif %}    
+                            <b>{{ poster.name }}</b><em><u> {{ poster.first_author }},</u> {{ poster.authors }}</em>  
+                        </div>
+                    {% endif %}
+                {% endfor %}
             {% endif %}
-        {% endfor %}
-    </div>
+        </div>
 
 {% endfor %}
 
