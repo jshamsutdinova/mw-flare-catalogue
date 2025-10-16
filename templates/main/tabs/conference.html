@@ -20,7 +20,7 @@
                                 {% if talk.pdf %} 
                                     <a href="{{ talk.pdf.url }}" target="_blank">[pdf]</a>
                                 {% endif %}    
-                                <b>{{ talk.name }}</b><em><u> {{ talk.first_author }},</u> {{ talk.authors }} </em>    
+                                <b style="font-size: 17px;">{{ talk.name }}</b><em> ({{ talk.first_author }}) </em>    
                             </div>
                         {% endif %}
                     {% endfor %}
@@ -34,7 +34,7 @@
                             {% if poster.pdf %} 
                                 <a href="{{ poster.pdf.url }}" target="_blank">[pdf]</a>
                             {% endif %}    
-                            <b>{{ poster.name }}</b><em><u> {{ poster.first_author }},</u> {{ poster.authors }}</em>  
+                            <b style="font-size: 17px;">{{ poster.name }}</b><em> ({{ poster.first_author }})</em>  
                         </div>
                     {% endif %}
                 {% endfor %}
