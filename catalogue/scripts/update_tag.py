@@ -19,11 +19,15 @@ def get_datetime_filter(fname):
 def update_tag():
     """ Updates the tag obtained by CNN model in the table Flare """
     df = pd.read_csv(FPATH)
-    
-    for idx, row in df.iterrows():
+
+    for _, row in df.iterrows():
         date_obj = get_datetime_filter(row['filename'])
         print(date_obj)
-        Flare.objects.filter(date=date_obj.date(), start_event=date_obj).update(tag=row['tag'])
-    
+        Flare.objects.filter(
+            date=date_obj.date(),
+            start_event=date_obj
+        ).update(tag=row['tag'])
+
+
 update_tag()
 print('Tag update finished.')
